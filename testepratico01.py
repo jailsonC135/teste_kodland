@@ -2,7 +2,7 @@ from aiogram import Bot, Dispatcher, types
 from aiogram.utils import executor
 
 
-# 🔑 Coloque seu token aqui
+# Coloque seu token aqui
 API_TOKEN = "8314542687:AAEVEIYZi4m30A--FC4zE67DWvOI7vpOeq0"
 bot = Bot(token=API_TOKEN)
 dp = Dispatcher(bot)
@@ -20,7 +20,7 @@ async def start(message: types.Message):
 @dp.message_handler(commands=["reset"])
 async def reset(message: types.Message):
     usuarios[message.from_user.id] = {"estado": None}
-    await message.reply("Conversa reiniciada 🔄")
+    await message.reply("Conversa reiniciada ")
 
 @dp.message_handler()
 async def chat(message: types.Message):
@@ -32,7 +32,7 @@ async def chat(message: types.Message):
 
     estado = usuarios[user_id]["estado"]
 
-    # 🟡 fluxo de conversa
+    # fluxo de conversa
     if estado == "esperando_nome":
         usuarios[user_id]["nome"] = texto
         usuarios[user_id]["estado"] = None
